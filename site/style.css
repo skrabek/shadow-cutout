@@ -33,6 +33,8 @@ a { color: var(--link); text-underline-offset: 3px; }
 .site-header .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: inherit; font-weight: 700; text-decoration: none; }
 .site-header nav { display: flex; gap: 22px; }
 .site-header nav a { color: inherit; font-weight: 600; text-decoration: none; padding-block: 10px; }
+.tip:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
+.tip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .site-header nav a:hover { text-decoration: underline; }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: 12px; padding-bottom: 88px; }
 h1 { font-size: clamp(40px, 5.2vw, 70px); font-weight: 800; line-height: .98; letter-spacing: -0.04em; }
