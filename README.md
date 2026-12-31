@@ -2,7 +2,17 @@
 
 A Photoshop script that lifts your subject off a plain background and keeps its real shadow.
 
-**Page and download:** https://projects.skrabek.com/shadow-cutout/
+**[See it and download](https://projects.skrabek.com/shadow-cutout/)** · [More projects](https://projects.skrabek.com/) · Made by [Skrabek](https://skrabek.com/)
+
+[![A bearded dragon and its shadow on five different backgrounds, then on none](.github/readme/shadow-backgrounds.gif)](https://projects.skrabek.com/shadow-cutout/)
+
+<details>
+<summary><b>Compare it with Photoshop’s own ways</b></summary>
+<br>
+
+<img src=".github/readme/shadow-compare.gif" alt="Five photos, each cut out four ways: Shadow Cutout, Remove Background, Remove Background with a Drop Shadow, and Multiply">
+
+</details>
 
 ## Use it
 
