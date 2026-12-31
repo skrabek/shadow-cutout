@@ -22,7 +22,8 @@
     ["lily", "White on white", "A white lily on white paper. The petals stay solid, and the faint second flower is its shadow."],
     ["gecko", "On the move", "A gecko mid-step. Without the shadow under its belly, it floats."],
     ["apple", "Hard shadow", "A long, flat shadow from a low light. A Drop Shadow can only repeat the apple's outline."],
-    ["hand", "Grey wall", "A hand in front of a grey wall. The script evens out the wall and keeps the shadow of every finger."]
+    ["hand", "Grey wall", "A hand in front of a grey wall. The script evens out the wall and keeps the shadow of every finger."],
+    ["cacti", "Pink wall", "Cacti against a hot pink wall. The pink goes, and the hard midday shadows stay."]
   ];
   const root = document.documentElement;
   const shots = [...document.querySelectorAll("img[data-way]")];
@@ -123,8 +124,132 @@
     mark(picks, i);
   }
 
+  // Enlarging: rest the mouse on a photo and it fills the screen. The small photo is still under the mouse, so moving
+  // across it looks around the large one, and moving off it closes it. A tap, click or key press opens it to stay.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const glass = document.createElement("dialog");
+  glass.className = "glass";
+  glass.innerHTML = '<div class="glass__pan" tabindex="0" role="group"><div class="glass__pic"><img alt=""></div></div><p class="glass__name" aria-hidden="true"></p><button type="button" class="glass__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>';
+  document.body.append(glass);
+  const pan = glass.querySelector(".glass__pan");
+  const pic = glass.querySelector(".glass__pic");
+  const large = pic.querySelector("img");
+  const names = { photo: "Original photo", "shadow-cutout": "Shadow Cutout", "remove-background": "Remove Background", "drop-shadow": "Remove Background + Drop Shadow" };
+  let shown = null; // the small photo that is enlarged
+  let kept = false; // opened to stay
+  let quiet = null; // just closed by hand, so resting on it again does nothing until the mouse has left
+  let wait = 0;
+  let frame = 0;
+  const spot = { x: 0.5, y: 0.5 };
+  const eye = { x: 0.5, y: 0.5 };
+
+  function look() {
+    pan.scrollLeft = eye.x * (pan.scrollWidth - pan.clientWidth);
+    pan.scrollTop = eye.y * (pan.scrollHeight - pan.clientHeight);
+  }
+  function glide() {
+    const dx = spot.x - eye.x, dy = spot.y - eye.y;
+    const near = still.matches || Math.abs(dx) + Math.abs(dy) < 0.001;
+    eye.x += near ? dx : dx * 0.18;
+    eye.y += near ? dy : dy * 0.18;
+    look();
+    frame = near ? 0 : requestAnimationFrame(glide);
+  }
+  // The outer tenth of the photo counts as its edge, so the corners are easy to reach.
+  function aim(e, box) {
+    const r = box.getBoundingClientRect();
+    const part = (at, from, size) => Math.min(1, Math.max(0, ((at - from) / size - 0.1) / 0.8));
+    spot.x = part(e.clientX, r.left, r.width);
+    spot.y = part(e.clientY, r.top, r.height);
+    if (!frame) frame = requestAnimationFrame(glide);
+  }
+  function fit() {
+    if (!shown) return;
+    const shape = shown.naturalWidth / shown.naturalHeight || 4 / 3;
+    const more = innerWidth < innerHeight ? 1 : 1.35; // on an upright phone, filling the height is already a big step in
+    pic.style.width = `${Math.ceil(more * Math.max(innerWidth, innerHeight * shape))}px`;
+    pic.style.aspectRatio = shape;
+    look();
+  }
+  function enlarge(img) {
+    if (shown === img) return;
+    shown = img;
+    const source = img.getAttribute("src");
+    const back = img.closest(".shot, .gallery figure");
+    const multiply = !!img.closest(".is-multiply");
+    const name = multiply ? "Multiply blend mode" : names[img.dataset.way] || img.alt;
+    pic.className = `glass__pic${back ? " is-cut" : ""}${multiply ? " is-multiply" : ""}`;
+    for (const c of ["--a", "--b"]) pic.style.setProperty(c, back ? back.style.getPropertyValue(c) : "");
+    glass.querySelector(".glass__name").textContent = name;
+    pan.setAttribute("aria-label", `${name}, enlarged`);
+    large.src = source; // the small one shows until the large one is here
+    const full = new Image();
+    full.src = source.replace("img/", "img/zoom/").replace(/\?.*/, "");
+    full.decode().then(() => { if (shown === img) large.src = full.src; }, () => {});
+    glass.setAttribute("open", "");
+    fit();
+  }
+  function shut() {
+    clearTimeout(wait);
+    if (glass.matches(":modal")) glass.close();
+    glass.removeAttribute("open");
+    glass.classList.remove("is-kept");
+    shown = null;
+    kept = false;
+  }
+  function keep(img, e) {
+    const byMouse = e.pointerType === "mouse";
+    shut();
+    glass.removeAttribute("open");
+    glass.classList.add("is-kept");
+    kept = true;
+    glass.showModal();
+    if (e.detail) aim(e, img); else spot.x = spot.y = 0.5; // from the keyboard, start in the middle
+    if (!byMouse) { cancelAnimationFrame(frame); frame = 0; Object.assign(eye, spot); }
+    enlarge(img);
+  }
+
+  for (const img of document.querySelectorAll(".from img, .shot img, .gallery img")) {
+    const box = document.createElement("div");
+    box.className = "zoomable";
+    img.replaceWith(box);
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "enlarge";
+    open.setAttribute("aria-label", `Enlarge: ${img.alt}`);
+    open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg>';
+    box.append(img, open);
+    let from = null; // where the mouse first was, because a page that scrolls under a resting mouse must not open anything
+    open.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || kept || quiet === open) return;
+      if (shown) { clearTimeout(wait); aim(e, open); enlarge(img); return; }
+      from ??= [e.clientX, e.clientY];
+      if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 3) return;
+      aim(e, open);
+      if (!open.dataset.soon) {
+        open.dataset.soon = "1";
+        wait = setTimeout(() => { delete open.dataset.soon; Object.assign(eye, spot); enlarge(img); }, 280);
+      }
+    });
+    open.addEventListener("pointerleave", () => {
+      from = null;
+      if (quiet === open) quiet = null;
+      if (kept) return;
+      clearTimeout(wait);
+      delete open.dataset.soon;
+      if (shown) wait = setTimeout(shut, 220); // long enough to slide on to the photo beside it
+    });
+    open.addEventListener("click", (e) => { clearTimeout(wait); delete open.dataset.soon; quiet = open; keep(img, e); });
+  }
+  glass.addEventListener("pointermove", (e) => { if (kept && e.pointerType === "mouse") aim(e, glass); });
+  glass.addEventListener("click", (e) => { if (e.pointerType === "mouse" || e.target.closest(".glass__close")) shut(); });
+  glass.addEventListener("close", shut);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && shown && !kept) { quiet = document.querySelector(".enlarge:hover"); shut(); } });
+  addEventListener("scroll", () => { if (!kept) { clearTimeout(wait); document.querySelectorAll("[data-soon]").forEach((b) => delete b.dataset.soon); if (shown) { quiet = document.querySelector(".enlarge:hover"); shut(); } } }, { passive: true });
+  addEventListener("resize", fit);
+
   scene(0);
-  play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  play(!still.matches);
   mark(picks, 0);
   against(0);
 }

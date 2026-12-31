@@ -71,10 +71,10 @@ h1 { font-size: clamp(40px, 4.6vw, 62px); font-weight: 800; line-height: .98; le
 .colours button.clear { background-size: 12px 12px; background-clip: padding-box; }
 
 /* comparison */
-.picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-.picker button { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 11px 4px 4px; border: 2px solid var(--line); border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.picker button { flex: none; display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 3px 9px 3px 3px; border: 2px solid var(--line); border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .picker button[aria-pressed=true] { border-color: var(--ink); }
-.picker img { width: 52px; height: 40px; object-fit: cover; border-radius: 9px; background: #fff; }
+.picker img { width: 44px; height: 36px; object-fit: cover; border-radius: 9px; background: #fff; }
 .from { display: flex; align-items: center; gap: 28px; margin: 24px 0 40px; }
 .from figure { flex: none; width: 240px; }
 .from figcaption { margin-top: 6px; font-size: 14px; color: var(--soft); }
@@ -82,7 +82,7 @@ h1 { font-size: clamp(40px, 4.6vw, 62px); font-weight: 800; line-height: .98; le
 .verdict { max-width: 48ch; font-size: 19px; line-height: 1.4; }
 .hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* half one colour, half another, so a shadow has an edge to cross */
-.shot, .gallery figure { background: linear-gradient(45deg, var(--a, #a8d4ee) 50%, var(--b, #f3ead8) 0); overflow: hidden; }
+.shot, .gallery figure, .glass__pic.is-cut { background: linear-gradient(45deg, var(--a, #a8d4ee) 50%, var(--b, #f3ead8) 0); overflow: hidden; }
 .shot { border-radius: 14px; }
 .shot img { width: 100%; aspect-ratio: 4 / 3; }
 .shot.is-multiply { isolation: isolate; }
@@ -100,6 +100,26 @@ h1 { font-size: clamp(40px, 4.6vw, 62px); font-weight: 800; line-height: .98; le
 .gallery { columns: 4; column-gap: 16px; margin-top: 26px; }
 .gallery figure { break-inside: avoid; margin-bottom: 16px; border-radius: 14px; }
 .gallery img { width: 100%; }
+
+/* Enlarging a photo. app.js opens it: resting the mouse shows it until the mouse moves off, a tap or click keeps it open. */
+.zoomable { position: relative; }
+.enlarge { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; color: #14171c; cursor: zoom-in; }
+.enlarge:focus-visible { outline: 3px solid #14171c; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff; }
+.enlarge svg { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: #fffd; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.glass { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: #14171c; overflow: hidden; pointer-events: none; transition: opacity .18s; }
+@starting-style { .glass[open] { opacity: 0; } }
+.glass.is-kept { pointer-events: auto; }
+.glass__pan { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.glass__pan:focus-visible { outline: 0; }
+.glass__pic { overflow: hidden; }
+.glass__pic img { width: 100%; height: 100%; max-width: none; }
+.glass__pic.is-multiply { isolation: isolate; }
+.glass__pic.is-multiply img { mix-blend-mode: multiply; }
+.glass__name { position: absolute; left: 20px; bottom: 20px; max-width: calc(100% - 40px); padding: 8px 14px; border-radius: 12px; background: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.glass__close { display: none; position: absolute; right: 16px; top: 16px; width: 48px; height: 48px; padding: 13px; border: 0; border-radius: 50%; background: #fff; color: #14171c; cursor: pointer; }
+.glass__close svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.is-kept .glass__close { display: block; }
+@media (hover: hover) { .is-kept .glass__pan { cursor: zoom-out; } }
 
 /* how it works */
 .how { background: var(--panel); }
@@ -151,6 +171,7 @@ footer p { max-width: 95ch; }
   .tools .ours { border-radius: 18px; background: var(--panel); }
   .tools .ours td { font-weight: 700; }
   .versus { display: none !important; }
+  .shot .enlarge svg, .from .enlarge svg { right: 6px; bottom: 6px; width: 26px; height: 26px; padding: 5px; }
 }
 /* Narrow screens without the script: each tool is a card, each fact with its label. */
 @media (max-width: 859px) {
@@ -184,14 +205,15 @@ footer p { max-width: 95ch; }
   .wrap { padding-inline: 18px; }
   .hero__art { width: calc(100% + 18px); margin-right: -18px; }
   .site-header nav a:not(.keep) { display: none; }
-  /* six photos in one row, with nothing hidden off the side */
-  .picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 22px; }
-  .picker button { min-height: 0; padding: 2px; border-width: 3px; border-radius: 12px; }
+  /* seven photos in one row, with nothing hidden off the side */
+  .picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 22px; }
+  .picker button { min-height: 0; padding: 2px; border-width: 2px; border-radius: 11px; }
   .picker button img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 7px; }
   .picker span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .from { gap: 16px; margin: 18px 0 26px; }
   .from figure { width: 38%; }
   .verdict { font-size: 17px; }
+  .enlarge svg { right: 6px; bottom: 6px; width: 28px; height: 28px; padding: 6px; }
   .gallery { columns: 2; column-gap: 12px; }
   .gallery figure { margin-bottom: 12px; }
   .limits { grid-template-columns: minmax(0, 1fr); }
