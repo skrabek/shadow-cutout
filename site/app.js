@@ -17,11 +17,12 @@
     ["See-through", "#ffffff", ""]
   ];
   const PHOTOS = [
-    ["pomegranate", "Soft shadow", "A soft shadow that lies on the surface and curves under the fruit. Without it, the fruit floats."],
+    ["lychee", "In the hand", "A bunch of lychees, held up in hard sunlight. Every leaf and fruit has its own shadow on the wall."],
+    ["cat", "Window light", "A cat seen from above. Its long shadow crosses a patch of window light, and the script keeps both."],
+    ["lily", "White on white", "A white lily on white paper. The petals stay solid, and the faint second flower is its shadow."],
+    ["gecko", "On the move", "A gecko mid-step. Without the shadow under its belly, it floats."],
     ["apple", "Hard shadow", "A long, flat shadow from a low light. A Drop Shadow can only repeat the apple's outline."],
-    ["meringues", "White on white", "White on white. The meringues stay solid, and each keeps its own faint shadow."],
-    ["fig", "Fine outline", "Look at the stem's shadow, bent by the light. Only the photo knows that shape."],
-    ["tangerine", "Dappled light", "Shadows from leaves outside the picture. A layer effect cannot invent these. The script keeps the ones in the photo."]
+    ["tangerine", "Dappled light", "Shadows from leaves outside the picture. No layer effect can invent these."]
   ];
   const root = document.documentElement;
   const shots = [...document.querySelectorAll("img[data-way]")];
@@ -38,46 +39,39 @@
   };
   const mark = (all, chosen) => all.forEach((b, i) => b.setAttribute("aria-pressed", String(i === chosen)));
 
-  // The shapes go behind the main picture and behind every cutout, but not behind the original photo.
-  const stages = [...document.querySelectorAll(".hero__art, .shot:not(.is-photo)")].map((place) => {
-    const stage = document.createElement("div");
-    stage.className = "scenes";
-    stage.setAttribute("aria-hidden", "true");
-    stage.innerHTML = SCENES.map(([, , shapes]) => `<div class="scene"><svg viewBox="0 0 1000 1000">${shapes}</svg></div>`).join("");
-    place.prepend(stage);
-    return [...stage.children];
-  });
+  // The shapes go behind the main picture.
+  const hero = document.querySelector(".hero");
+  const stage = document.createElement("div");
+  stage.className = "scenes";
+  stage.setAttribute("aria-hidden", "true");
+  stage.innerHTML = SCENES.map(([, , shapes]) => `<div class="scene"><svg viewBox="0 0 1000 1000">${shapes}</svg></div>`).join("");
+  document.querySelector(".hero__art").prepend(stage);
 
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>';
-  const plays = [];
-  const groups = [...document.querySelectorAll(".colours")].map((group) => {
-    const text = document.createElement("span");
-    text.textContent = "Try a background";
-    const all = SCENES.map(([name, value], i) => {
-      const b = button(name, () => { play(false); scene(i); });
-      b.title = name;
-      b.style.setProperty("--c", value);
-      if (name === "See-through") b.className = "clear";
-      return b;
-    });
-    const p = document.createElement("button");
-    p.type = "button";
-    p.className = "play";
-    p.addEventListener("click", () => { play(!timer); if (timer) next(); });
-    plays.push(p);
-    group.append(text, ...all, p);
-    return all;
+  const colours = SCENES.map(([name, value], i) => {
+    const b = button(name, () => { play(false); scene(i); });
+    b.title = name;
+    b.style.setProperty("--c", value);
+    if (name === "See-through") b.className = "clear";
+    return b;
   });
+  const pause = document.createElement("button");
+  pause.type = "button";
+  pause.className = "play";
+  pause.addEventListener("click", () => { play(!timer); if (timer) next(); });
+  const label = document.createElement("span");
+  label.textContent = "Try a background";
+  document.querySelector(".colours").append(label, ...colours, pause);
 
   let now = 0;
   let timer = 0;
   function scene(i) {
     now = i;
-    root.style.setProperty("--back", SCENES[i][1]);
+    hero.style.setProperty("--back", SCENES[i][1]);
     root.classList.toggle("see-through", SCENES[i][0] === "See-through");
-    stages.forEach((stage) => stage.forEach((s, k) => s.classList.toggle("is-on", k === i)));
-    groups.forEach((all) => mark(all, i));
+    [...stage.children].forEach((s, k) => s.classList.toggle("is-on", k === i));
+    mark(colours, i);
   }
   const next = () => scene((now + 1) % SCENES.length);
   // Colours change by themselves until someone picks one or presses pause.
@@ -85,11 +79,9 @@
     clearInterval(timer);
     timer = on ? setInterval(() => { if (!document.hidden) next(); }, 4500) : 0;
     root.classList.toggle("is-still", !on);
-    for (const p of plays) {
-      p.innerHTML = on ? PAUSE : PLAY;
-      p.title = on ? "Pause" : "Play";
-      p.setAttribute("aria-label", on ? "Pause the changing backgrounds" : "Play the changing backgrounds");
-    }
+    pause.innerHTML = on ? PAUSE : PLAY;
+    pause.title = on ? "Pause" : "Play";
+    pause.setAttribute("aria-label", on ? "Pause the changing backgrounds" : "Play the changing backgrounds");
   }
 
   const verdict = document.querySelector(".verdict");

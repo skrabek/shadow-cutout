@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://projects.skrabek.com/shadow-cutout/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A pomegranate with its own shadow on blue shapes, beside the words: Lose the white. Keep the shadow.">
+  <meta property="og:image:alt" content="A bearded dragon with its own shadow on blue and cream, below the words: Lose the white. Keep the shadow.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -34,14 +34,13 @@
     <div class="hero__in wrap">
       <div>
         <h1>Lose the white.<br>Keep the shadow.</h1>
-        <p>A free Photoshop script that lifts a product off its white background with its real shadow, ready for any colour.</p>
+        <p>A free Photoshop script that lifts your subject off a white background, ready for any colour.</p>
         <div class="actions">
           <a class="button" href="CutoutWithShadow.jsx" download>Download the script</a>
-          <a href="#compare">See it compared</a>
         </div>
         <p class="note">For Photoshop on Windows. Not tested on a Mac yet.</p>
       </div>
-      <div class="hero__art"><img src="img/hero.webp" width="1190" height="930" alt="A pomegranate cut out of a white photo. Its soft shadow falls on the coloured page." fetchpriority="high"></div>
+      <div class="hero__art"><img src="img/hero.webp" width="1600" height="952" alt="A bearded dragon cut out of a white photo. Its shadow falls on the coloured page." fetchpriority="high"></div>
     </div>
     <div class="hero__colours"><div class="wrap"><div class="colours" role="group" aria-label="Background colour"></div></div></div>
   </div>
@@ -49,63 +48,76 @@
   <main id="main">
     <section id="compare" class="band wrap">
       <h2>The shadow in the photo, not a copy of it</h2>
-      <p class="lede">Real results, straight from Photoshop with no touch-ups, beside what Photoshop's own tools make of the same photo.</p>
+      <p class="lede">One photo, four ways to do it in Photoshop. Pick a photo to compare.</p>
 
       <div class="picker" role="group" aria-label="Photo"></div>
-      <div class="bar">
-        <p class="verdict" aria-live="polite">A soft shadow that lies on the surface and curves under the fruit. Without it, the fruit floats.</p>
-        <div class="colours" role="group" aria-label="Background colour"></div>
+      <div class="from">
+        <img data-way="photo" src="img/lychee-photo.webp" width="960" height="720" alt="The original photo">
+        <p class="verdict" aria-live="polite">A bunch of lychees, held up in hard sunlight. Every leaf and fruit has its own shadow on the wall.</p>
       </div>
 
-      <div class="pair">
-        <figure class="best">
-          <div class="shot"><img data-way="shadow-cutout" src="img/pomegranate-shadow-cutout.webp" width="960" height="720" alt="Result from Shadow Cutout, with the photo's own shadow"></div>
-          <figcaption><b>Shadow Cutout</b>The subject, solid, with its real shadow</figcaption>
-        </figure>
-        <figure>
-          <div class="shot"><img data-way="remove-background" src="img/pomegranate-remove-background.webp" width="960" height="720" alt="Result from Remove Background, with no shadow"></div>
-          <figcaption><b>Remove Background</b>Photoshop's one-click tool deletes the shadow with the paper.</figcaption>
-        </figure>
-      </div>
-      <div class="others">
-        <figure>
-          <div class="shot is-photo"><img data-way="photo" src="img/pomegranate-photo.webp" width="960" height="720" alt="The original photo" loading="lazy"></div>
-          <figcaption><b>The photo</b>What every tool started from</figcaption>
-        </figure>
-        <figure>
-          <div class="shot"><img data-way="drop-shadow" src="img/pomegranate-drop-shadow.webp" width="960" height="720" alt="Remove Background with a Drop Shadow added" loading="lazy"></div>
-          <figcaption><b>With a Drop Shadow</b>Remove Background, then a layer effect. It's the outline again, pushed sideways.</figcaption>
-        </figure>
-        <figure>
-          <div class="shot is-multiply"><img data-way="photo" src="img/pomegranate-photo.webp" width="960" height="720" alt="The photo set to Multiply" loading="lazy"></div>
-          <figcaption><b>Multiply blend mode</b>Keeps the shadow, but the background colour stains the subject.</figcaption>
-        </figure>
-      </div>
-
-      <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison">
-        <table>
-          <thead><tr><td></td><th scope="col" class="ours">Shadow Cutout</th><th scope="col">Remove Background</th><th scope="col">With a Drop Shadow</th><th scope="col">Multiply</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">The photo's real shadow</th><td class="ours">Yes</td><td>No</td><td>No, a stand-in</td><td>Yes</td></tr>
-            <tr><th scope="row">Subject keeps its colour</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-            <tr><th scope="row">Transparent PNG</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-            <tr><th scope="row">Shadow on its own layer</th><td class="ours">Yes</td><td>No</td><td>As an effect</td><td>No</td></tr>
-            <tr><th scope="row">Whole folder at once</th><td class="ours">Built in</td><td>If you record an action</td><td>If you record an action</td><td>No</td></tr>
+      <table class="tools" role="table" aria-label="The same photo in each tool">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tool</th><th role="columnheader" scope="col">Real shadow</th><th role="columnheader" scope="col">Subject's own colours</th><th role="columnheader" scope="col">Transparent background</th><th role="columnheader" scope="col">Whole folder</th><th role="columnheader" scope="col">Time a photo</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row" class="ours">
+              <th role="rowheader" scope="row"><div class="shot"><img data-way="shadow-cutout" src="img/lychee-shadow-cutout.webp" width="960" height="720" alt="Shadow Cutout result"></div><b>Shadow Cutout</b></th>
+              <td role="cell" data-label="Real shadow">Yes</td>
+              <td role="cell" data-label="Subject's own colours">Yes</td>
+              <td role="cell" data-label="Transparent background">Yes</td>
+              <td role="cell" data-label="Whole folder">Built in</td>
+              <td role="cell" data-label="Time a photo">About 14 seconds</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><div class="shot"><img data-way="remove-background" src="img/lychee-remove-background.webp" width="960" height="720" alt="Remove Background result"></div><b>Remove Background</b></th>
+              <td role="cell" data-label="Real shadow">No</td>
+              <td role="cell" data-label="Subject's own colours">Yes</td>
+              <td role="cell" data-label="Transparent background">Yes</td>
+              <td role="cell" data-label="Whole folder">If you record an action</td>
+              <td role="cell" data-label="Time a photo">2 to 5 seconds</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><div class="shot"><img data-way="drop-shadow" src="img/lychee-drop-shadow.webp" width="960" height="720" alt="Drop Shadow result"></div><b>Remove Background and a Drop Shadow</b></th>
+              <td role="cell" data-label="Real shadow">No, the outline pushed sideways</td>
+              <td role="cell" data-label="Subject's own colours">Yes</td>
+              <td role="cell" data-label="Transparent background">Yes</td>
+              <td role="cell" data-label="Whole folder">If you record an action</td>
+              <td role="cell" data-label="Time a photo">2 to 5 seconds, then set by hand</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><div class="shot is-multiply"><img data-way="photo" src="img/lychee-photo.webp" width="960" height="720" alt="Multiply result"></div><b>Multiply blend mode</b></th>
+              <td role="cell" data-label="Real shadow">Yes</td>
+              <td role="cell" data-label="Subject's own colours">No, the backdrop stains them</td>
+              <td role="cell" data-label="Transparent background">No</td>
+              <td role="cell" data-label="Whole folder">No</td>
+              <td role="cell" data-label="Time a photo">Instant</td>
+            </tr>
           </tbody>
-        </table>
+      </table>
+      <p class="fine">Made on 30 December 2026 in the Photoshop 28.2 beta on Windows, with no touch-ups. Each Drop Shadow was matched to the photo's light by hand, and your browser shows Multiply with the same blend. The most starred free script we found on GitHub, <a href="https://github.com/kavindupasan/batch-bg-remover-photoshop">batch-bg-remover-photoshop</a>, gives the same result as Remove Background.</p>
+    </section>
+
+    <section id="more" class="band wrap">
+      <h2>It works on things that move, too</h2>
+      <div class="gallery">
+        <figure style="--a:#f6c4bd;--b:#ee9488"><img src="img/swing.webp" width="800" height="567" alt="Long hair in full swing" loading="lazy"></figure>
+        <figure style="--a:#aedfc8;--b:#72c09c"><img src="img/pug.webp" width="733" height="1100" alt="A small dog in a hooded jumper walking forward" loading="lazy"></figure>
+        <figure style="--a:#cdbdf4;--b:#a88ee8"><img src="img/snake.webp" width="800" height="533" alt="A black snake, coiled" loading="lazy"></figure>
+        <figure style="--a:#a8d4ee;--b:#6fb3dc"><img src="img/blonde.webp" width="793" height="1100" alt="Blonde hair flung across a face" loading="lazy"></figure>
+        <figure style="--a:#a8d4ee;--b:#f3ead8"><img src="img/terrier.webp" width="721" height="1100" alt="A scruffy dog looking straight up" loading="lazy"></figure>
+        <figure style="--a:#aedfc8;--b:#f3ead8"><img src="img/dog.webp" width="800" height="771" alt="A dog stretched out, looking back at its tail" loading="lazy"></figure>
+        <figure style="--a:#f3ead8;--b:#e2a58f"><img src="img/spider.webp" width="800" height="800" alt="A jumping spider with its front legs raised" loading="lazy"></figure>
+        <figure style="--a:#cdbdf4;--b:#f3ead8"><img src="img/orange-gecko.webp" width="800" height="533" alt="An orange gecko standing tall" loading="lazy"></figure>
       </div>
-      <p class="fine">Made on 30 December 2026 in the Photoshop 28.2 beta on Windows. Each Drop Shadow was set by hand to match the photo's light. Multiply is shown by your browser, using the same blend. We also ran the most starred free script we found on GitHub, <a href="https://github.com/kavindupasan/batch-bg-remover-photoshop">batch-bg-remover-photoshop</a>. It handles whole folders, but like Remove Background it leaves no shadow.</p>
     </section>
 
     <section id="use" class="how band">
       <div class="wrap">
         <div>
           <h2>How to use it</h2>
-          <p class="lede">Download the script. In Photoshop, choose File, Scripts, Browse, and pick it.</p>
+          <p class="lede">In Photoshop, choose File, Scripts, Browse, and pick the script you downloaded.</p>
           <ol class="steps">
             <li><h3>With a photo open</h3><p>You get two new layers, the subject and its shadow. Your photo is hidden, not changed, and one undo takes it all back. Select the subject first if you like your own selection better.</p></li>
-            <li><h3>With nothing open</h3><p>Choose a folder. Every photo in it is saved as a transparent PNG in a new Cutouts folder. The photos stay as they were, and earlier results are never replaced.</p></li>
-            <li><h3>If something was missed</h3><p>When strongly coloured parts end up in the shadow, it tells you which photos to check.</p></li>
+            <li><h3>With nothing open</h3><p>Choose a folder. Each photo becomes a PNG in a new Cutouts folder. The photos stay as they were, and earlier results are never replaced.</p></li>
           </ol>
         </div>
         <div class="layers" role="img" aria-label="Photoshop's Layers panel after a run: Subject, Subject Shadow, and the hidden Source photo">
@@ -123,27 +135,15 @@
       <h2>Get the best from it</h2>
       <dl class="limits">
         <div><dt>Start with a white backdrop</dt><dd>Anything darker than the paper counts as shadow, so a grey or uneven backdrop leaves a faint tint. On a dark one, it stops and tells you.</dd></div>
-        <div><dt>Check loose powder and white plates</dt><dd>Photoshop's Select Subject sometimes skips them, and they turn into shadow. Select the whole subject yourself first and run it again.</dd></div>
+        <div><dt>Check loose powder and white plates</dt><dd>Photoshop sometimes skips them, and they turn into shadow. The script tells you which photos to look at. Select the whole subject yourself and run it again.</dd></div>
         <div><dt>Expect a neutral shadow</dt><dd>The shadow comes out black, at the strength it had in the photo. Coloured light, such as the glow through a glass, becomes grey.</dd></div>
         <div><dt>Keep private photos on your computer</dt><dd>Depending on your settings, Photoshop may use Adobe's cloud to find the subject. Look in Preferences, under Image Processing, to turn that off.</dd></div>
-        <div><dt>Give it a moment</dt><dd>It takes about 14 seconds a photo. Remove Background takes 3 to 5, but then the shadow is still to do.</dd></div>
-        <div><dt>Hair works too</dt><dd>Fine strands are kept and cleaned of paper colour. A pure white backdrop gives the best result.</dd></div>
       </dl>
     </section>
   </main>
 
-  <section class="get band" aria-labelledby="get-title">
-    <div class="wrap">
-      <h2 id="get-title">Try it on your next product shot</h2>
-      <div class="actions">
-        <a class="button" href="CutoutWithShadow.jsx" download>Download the script</a>
-        <a href="https://github.com/skrabek/shadow-cutout">See the code</a>
-      </div>
-    </div>
-  </section>
-
   <footer class="wrap">
-    <p>Photos: <a href="https://unsplash.com/photos/9a_BKbH2Egk">pomegranate</a> by Khysrow Akbari, <a href="https://unsplash.com/photos/iUjKltB4LbM">apple</a> and <a href="https://unsplash.com/photos/6ROtWwlUh0c">fig</a> by Jocelyn Morales, <a href="https://unsplash.com/photos/5bY43wvdiMk">meringues</a> by Mockup Graphics and <a href="https://unsplash.com/photos/vInXQ17g9qU">tangerine</a> by Arya Chen, all on Unsplash.</p>
+    <p>Photos, all from Unsplash: <a href="https://unsplash.com/photos/NNrRSDJydpU">bearded dragon</a> by Gary Ellis, <a href="https://unsplash.com/photos/vsy9BZ9JChY">lychees</a> by Faris Mohammed, <a href="https://unsplash.com/photos/AcZnyMN9YnY">cat</a> by Federica Melegari, <a href="https://unsplash.com/photos/KrFvQ0J5TPg">lily</a> by Evie S., <a href="https://unsplash.com/photos/imyYqxSgu4Q">spotted gecko</a> and <a href="https://unsplash.com/photos/fLElIjlWveY">orange gecko</a> by verdian chua, <a href="https://unsplash.com/photos/iUjKltB4LbM">apple</a> by Jocelyn Morales, <a href="https://unsplash.com/photos/vInXQ17g9qU">tangerine</a> by Arya Chen, <a href="https://unsplash.com/photos/JDOvLCYv6z8">dark hair</a> by Markus Kammermann, <a href="https://unsplash.com/photos/jgKdOuA637s">blonde hair</a> by Nora Hutton, <a href="https://unsplash.com/photos/GVaRGYa_cmk">hooded dog</a> and <a href="https://unsplash.com/photos/NEigHitVXbk">stretched-out dog</a> by FLOUFFY, <a href="https://unsplash.com/photos/rermv-4qZsI">scruffy dog</a> by Petar Acanski, <a href="https://unsplash.com/photos/7BJhxuorqXA">snake</a> by Timothy Dykes, <a href="https://unsplash.com/photos/YQbKYGDsVsY">spider</a> by Ajithkumar M and <a href="https://unsplash.com/photos/9a_BKbH2Egk">pomegranate</a> by Khysrow Akbari.</p>
     <p>Not made or endorsed by Adobe. Photoshop is a trademark of Adobe. Questions: <a href="mailto:hello@skrabek.com">hello@skrabek.com</a></p>
   </footer>
   <script src="app.js"></script>

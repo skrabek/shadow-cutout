@@ -1,6 +1,6 @@
 # Shadow Cutout
 
-A Photoshop script that lifts a product off its white background and keeps its real shadow.
+A Photoshop script that lifts your subject off a white background and keeps its real shadow.
 
 **Page and download:** https://projects.skrabek.com/shadow-cutout/
 
