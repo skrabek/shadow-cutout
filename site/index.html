@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Cutout | A Photoshop script that keeps the shadow</title>
+  <meta name="description" content="A free Photoshop script that cuts a product photo off its white background and keeps the real shadow, as layers or transparent PNGs. One photo or a whole folder.">
+  <link rel="canonical" href="https://projects.skrabek.com/shadow-cutout/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shadow Cutout">
+  <meta property="og:description" content="Lose the white. Keep the shadow. A free Photoshop script for product photos.">
+  <meta property="og:url" content="https://projects.skrabek.com/shadow-cutout/">
+  <meta property="og:image" content="https://projects.skrabek.com/shadow-cutout/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pomegranate on yellow with its own shadow, beside the words: Lose the white. Keep the shadow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="hero">
+    <header class="site-header wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Shadow Cutout</a>
+      <nav aria-label="On this page">
+        <a href="#compare">Compare</a>
+        <a href="#use">How to use it</a>
+        <a href="#limits">Tips</a>
+        <a class="keep" href="https://github.com/skrabek/shadow-cutout">GitHub</a>
+      </nav>
+    </header>
+    <div class="hero__in wrap">
+      <div>
+        <h1>Lose the white.<br>Keep the shadow.</h1>
+        <p>A free Photoshop script that lifts a product off its white background with its real shadow, ready for any colour.</p>
+        <div class="actions">
+          <a class="button" href="CutoutWithShadow.jsx" download>Download the script</a>
+          <a href="#compare">See it compared</a>
+        </div>
+        <p class="note">For Photoshop on Windows. Not tested on a Mac yet.</p>
+      </div>
+      <div class="hero__art"><img src="img/hero.webp" width="1110" height="930" alt="A pomegranate cut out of a white photo. Its soft shadow falls on the coloured page." fetchpriority="high"></div>
+    </div>
+    <div class="hero__colours"><div class="wrap"><div class="colours" role="group" aria-label="Background colour"></div></div></div>
+  </div>
+
+  <main id="main">
+    <section id="compare" class="band wrap">
+      <h2>The shadow in the photo, not a copy of it</h2>
+      <p class="lede">Real results, straight from Photoshop with no touch-ups, beside what Photoshop's own tools make of the same photo.</p>
+
+      <div class="picker" role="group" aria-label="Photo"></div>
+      <div class="bar">
+        <p class="verdict" aria-live="polite">A soft shadow that lies on the surface and curves under the fruit. Without it, the fruit floats.</p>
+        <div class="colours" role="group" aria-label="Background colour"></div>
+      </div>
+
+      <div class="pair">
+        <figure class="best">
+          <div class="shot"><img data-way="shadow-cutout" src="img/pomegranate-shadow-cutout.webp" width="960" height="720" alt="Result from Shadow Cutout, with the photo's own shadow"></div>
+          <figcaption><b>Shadow Cutout</b>The subject, solid, with its real shadow</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img data-way="remove-background" src="img/pomegranate-remove-background.webp" width="960" height="720" alt="Result from Remove Background, with no shadow"></div>
+          <figcaption><b>Remove Background</b>Photoshop's one-click tool deletes the shadow with the paper.</figcaption>
+        </figure>
+      </div>
+      <div class="others">
+        <figure>
+          <div class="shot is-photo"><img data-way="photo" src="img/pomegranate-photo.webp" width="960" height="720" alt="The original photo" loading="lazy"></div>
+          <figcaption><b>The photo</b>What every tool started from</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img data-way="drop-shadow" src="img/pomegranate-drop-shadow.webp" width="960" height="720" alt="Remove Background with a Drop Shadow added" loading="lazy"></div>
+          <figcaption><b>With a Drop Shadow</b>Remove Background, then a layer effect. It's the outline again, pushed sideways.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot is-multiply"><img data-way="photo" src="img/pomegranate-photo.webp" width="960" height="720" alt="The photo set to Multiply" loading="lazy"></div>
+          <figcaption><b>Multiply blend mode</b>Keeps the shadow, but the background colour stains the subject.</figcaption>
+        </figure>
+      </div>
+
+      <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison">
+        <table>
+          <thead><tr><td></td><th scope="col" class="ours">Shadow Cutout</th><th scope="col">Remove Background</th><th scope="col">With a Drop Shadow</th><th scope="col">Multiply</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The photo's real shadow</th><td class="ours">Yes</td><td>No</td><td>No, a stand-in</td><td>Yes</td></tr>
+            <tr><th scope="row">Subject keeps its colour</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><th scope="row">Transparent PNG</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><th scope="row">Shadow on its own layer</th><td class="ours">Yes</td><td>No</td><td>As an effect</td><td>No</td></tr>
+            <tr><th scope="row">Whole folder at once</th><td class="ours">Built in</td><td>If you record an action</td><td>If you record an action</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Made on 30 December 2026 in the Photoshop 28.2 beta on Windows. Each Drop Shadow was set by hand to match the photo's light. Multiply is shown by your browser, using the same blend. We also ran the most starred free script we found on GitHub, <a href="https://github.com/kavindupasan/batch-bg-remover-photoshop">batch-bg-remover-photoshop</a>. It handles whole folders, but like Remove Background it leaves no shadow.</p>
+    </section>
+
+    <section id="use" class="how band">
+      <div class="wrap">
+        <div>
+          <h2>How to use it</h2>
+          <p class="lede">Download the script. In Photoshop, choose File, Scripts, Browse, and pick it.</p>
+          <ol class="steps">
+            <li><h3>With a photo open</h3><p>You get two new layers, the subject and its shadow. Your photo is hidden, not changed, and one undo takes it all back. Select the subject first if you like your own selection better.</p></li>
+            <li><h3>With nothing open</h3><p>Choose a folder. Every photo in it is saved as a transparent PNG in a new Cutouts folder. The photos stay as they were, and earlier results are never replaced.</p></li>
+            <li><h3>If something was missed</h3><p>When strongly coloured parts end up in the shadow, it tells you which photos to check.</p></li>
+          </ol>
+        </div>
+        <div class="layers" role="img" aria-label="Photoshop's Layers panel after a run: Subject, Subject Shadow, and the hidden Source photo">
+          <p>Layers</p>
+          <ul>
+            <li class="is-on"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><img class="thumb" src="img/pomegranate-remove-background.webp" alt="" width="76" height="57">Subject</li>
+            <li><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><img class="thumb" src="img/pomegranate-shadow-layer.webp" alt="" width="76" height="57">Subject Shadow</li>
+            <li class="off"><svg viewBox="0 0 24 24"></svg><img class="thumb" src="img/pomegranate-photo.webp" alt="" width="76" height="57">Source</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="band wrap">
+      <h2>Get the best from it</h2>
+      <dl class="limits">
+        <div><dt>Start with a white backdrop</dt><dd>Anything darker than the paper counts as shadow, so a grey or uneven backdrop leaves a faint tint. On a dark one, it stops and tells you.</dd></div>
+        <div><dt>Check loose powder and white plates</dt><dd>Photoshop's Select Subject sometimes skips them, and they turn into shadow. Select the whole subject yourself first and run it again.</dd></div>
+        <div><dt>Expect a neutral shadow</dt><dd>The shadow comes out black, at the strength it had in the photo. Coloured light, such as the glow through a glass, becomes grey.</dd></div>
+        <div><dt>Keep private photos on your computer</dt><dd>Depending on your settings, Photoshop may use Adobe's cloud to find the subject. Look in Preferences, under Image Processing, to turn that off.</dd></div>
+        <div><dt>Give it a moment</dt><dd>It takes about 14 seconds a photo. Remove Background takes 3 to 5, but then the shadow is still to do.</dd></div>
+        <div><dt>Hair works too</dt><dd>Fine strands are kept and cleaned of paper colour. A pure white backdrop gives the best result.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <section class="get band" aria-labelledby="get-title">
+    <div class="wrap">
+      <h2 id="get-title">Try it on your next product shot</h2>
+      <div class="actions">
+        <a class="button" href="CutoutWithShadow.jsx" download>Download the script</a>
+        <a href="https://github.com/skrabek/shadow-cutout">See the code</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p>Photos: <a href="https://unsplash.com/photos/9a_BKbH2Egk">pomegranate</a> by Khysrow Akbari, <a href="https://unsplash.com/photos/iUjKltB4LbM">apple</a> and <a href="https://unsplash.com/photos/6ROtWwlUh0c">fig</a> by Jocelyn Morales, <a href="https://unsplash.com/photos/5bY43wvdiMk">meringues</a> by Mockup Graphics and <a href="https://unsplash.com/photos/vInXQ17g9qU">tangerine</a> by Arya Chen, all on Unsplash.</p>
+    <p>Not made or endorsed by Adobe. Photoshop is a trademark of Adobe. Questions: <a href="mailto:hello@skrabek.com">hello@skrabek.com</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
