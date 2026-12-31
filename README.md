@@ -32,7 +32,9 @@ The subject comes from your selection or Select Subject, cleaned with Decontamin
 ## Limits
 
 - The backdrop needs to be plain, with some of it showing around the subject. Texture and patterns of light count as shadow, and a busy background is refused.
-- Strong backdrop colours were tested with colour added by computer, not yet with real photos.
+- The backdrop should be one colour. Where two meet, the darker one or the join can stay as a faint tint. Pools of light and strong falloff can too.
+- Clear or tinted parts, such as sunglasses lenses, keep the backdrop colour that shows through them.
+- Tested on ten real photos on mustard, yellow, orange, pink, purple, blue and red. The one on red, half in bright sun and half in shade, was refused.
 - Select Subject can miss loose powder or a white plate on white. Strongly coloured parts that were missed set off a warning.
 - Shadows come out black, so coloured light turns grey.
 - Tested on Windows in Photoshop 2026 (27.9) and the 28.2 beta. Not tested on a Mac.

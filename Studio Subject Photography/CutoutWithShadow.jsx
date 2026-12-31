@@ -95,6 +95,7 @@ function cutoutWithShadow() {
     var keep = null;
     var gray = null;
     var margin = PAPER_MARGIN;
+    var strong = 40; // how far from grey counts as strong colour
     var i;
     missed = false;
 
@@ -129,11 +130,12 @@ function cutoutWithShadow() {
             var backdrop = readBackdrop(doc, keep);
             if (backdrop) {
                 gray = divideBy(doc, gray, backdrop);
+                strong = 20; // the mixing in divideBy leaves less colour
                 margin *= Math.min(4, Math.max(1, 240 / backdrop.light)); // a dark backdrop has more noise
             }
         }
 
-        missed = missedColour(doc, gray, keep);
+        missed = missedColour(doc, gray, keep, strong);
 
         // The copy becomes grey, so the brightness is exact and not bent by Photoshop's grey profile.
         doc.activeLayer = gray;
@@ -247,19 +249,32 @@ function readBackdrop(doc, keep) {
 
     var colours = [];
     for (c = 0; c < 3; c++) colours.push(fit(used, function (point) { return point.rgb[c]; }));
+    // A strong backdrop colour has almost nothing in one of the channels, and dividing by that would only
+    // magnify noise. So each channel gets a share of the others first, most from those the backdrop is made of.
+    var parts = [0, 0, 0];
+    for (i = 0; i < used.length; i++) for (c = 0; c < 3; c++) parts[c] += used[i].rgb[c];
+    var sum = Math.max(1, parts[0] + parts[1] + parts[2]);
+    var mix = [];
+    for (i = 0; i < 3; i++) {
+        mix.push([0, 0, 0, 0]);
+        for (c = 0; c < 3; c++) mix[i][c] = 60 * parts[c] / sum + (c === i ? 40 : 0);
+    }
+
     var empty = [];
     var total = 0;
     for (y = -1; y <= h; y++) { // one extra cell all round, so the edges stay exact when it is enlarged
         for (x = -1; x <= w; x++) {
             var t = terms(x, y, w, h);
             var colour = [];
-            for (c = 0; c < 3; c++) colour.push(Math.min(255, Math.max(1, Math.round(at(colours[c], t)))));
-            empty.push(colour);
+            for (c = 0; c < 3; c++) colour.push(Math.min(255, Math.max(0, at(colours[c], t))));
             total += 0.3 * colour[0] + 0.59 * colour[1] + 0.11 * colour[2];
+            var mixed = [];
+            for (c = 0; c < 3; c++) mixed.push(Math.max(1, Math.round((mix[c][0] * colour[0] + mix[c][1] * colour[1] + mix[c][2] * colour[2]) / 100)));
+            empty.push(mixed);
         }
     }
     if (total / empty.length < 25) throw new Error("The backdrop is too dark to show a shadow.");
-    return { pixels: empty, width: w + 2, height: h + 2, light: total / empty.length };
+    return { pixels: empty, width: w + 2, height: h + 2, light: total / empty.length, mix: mix };
 }
 
 // Divides the layer by the empty backdrop. The backdrop becomes white; the shadow keeps its strength.
@@ -288,6 +303,8 @@ function divideBy(doc, layer, backdrop) {
         app.activeDocument = doc;
     }
     var over = doc.layers[0];
+    doc.activeLayer = layer;
+    layer.mixChannels(backdrop.mix, false);
     over.move(layer, ElementPlacement.PLACEBEFORE);
     over.blendMode = BlendMode.DIVIDE;
     doc.activeLayer = over;
@@ -489,7 +506,7 @@ function applyMask() {
 }
 
 // True when strong colour lies outside the subject. Shadows are close to grey, so it is probably a part that was missed.
-function missedColour(doc, source, keep) {
+function missedColour(doc, source, keep, strong) {
     var colour = null;
     var grey = null;
     try {
@@ -507,7 +524,7 @@ function missedColour(doc, source, keep) {
         var count = 0;
         for (var c = 0; c < 3; c++) {
             var histogram = doc.componentChannels[c].histogram;
-            for (var level = 41; level < 256; level++) count += histogram[level];
+            for (var level = strong + 1; level < 256; level++) count += histogram[level];
         }
         // A strongly coloured pixel stands out in at least two of the three channels.
         return count / 2 > doc.width.as("px") * doc.height.as("px") * 0.0035;
