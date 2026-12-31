@@ -37,7 +37,7 @@ a { color: var(--link); text-underline-offset: 3px; }
 .tip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .site-header nav a:hover { text-decoration: underline; }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: 12px; padding-bottom: 88px; }
-h1 { font-size: clamp(40px, 5.2vw, 70px); font-weight: 800; line-height: .98; letter-spacing: -0.04em; }
+h1 { font-size: clamp(40px, 4.6vw, 62px); font-weight: 800; line-height: .98; letter-spacing: -0.04em; }
 .hero p { max-width: 40ch; margin-top: 22px; font-size: 20px; }
 .hero__in > :first-child, .site-header, .hero__colours { position: relative; z-index: 1; }
 /* the tail runs off the edge of the photo, so the picture runs off the edge of the page */
@@ -180,6 +180,7 @@ footer p { max-width: 95ch; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
+  h1 { font-size: clamp(30px, 10.2vw, 48px); }
   .wrap { padding-inline: 18px; }
   .hero__art { width: calc(100% + 18px); margin-right: -18px; }
   .site-header nav a:not(.keep) { display: none; }

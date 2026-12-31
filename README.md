@@ -1,6 +1,6 @@
 # Shadow Cutout
 
-A Photoshop script that lifts your subject off a white background and keeps its real shadow.
+A Photoshop script that lifts your subject off a plain background and keeps its real shadow.
 
 **Page and download:** https://projects.skrabek.com/shadow-cutout/
 
@@ -13,7 +13,9 @@ Download `Studio Subject Photography/CutoutWithShadow.jsx`. In Photoshop, choose
 
 To keep it in the Scripts menu, put it in Photoshop's `Presets/Scripts` folder and restart Photoshop.
 
-Three settings are at the top of the file: how strong the shadow is, how much paper colour to take out of edges and hair, and how far from white still counts as paper.
+You don't pick any colours. The script works out the backdrop from the photo, whether it is white, grey, coloured or unevenly lit.
+
+Four settings are at the top of the file: how strong the shadow is, how much paper colour to take out of edges and hair, how far below the paper's brightness still counts as paper, and which backdrops to expect. Set `BACKDROP` to `"white"` to skip the backdrop step.
 
 ## The scripts
 
@@ -25,11 +27,12 @@ Three settings are at the top of the file: how strong the shadow is, how much pa
 
 ## How it works
 
-The subject comes from your selection or Select Subject, cleaned with Decontaminate Colors. The shadow is a black layer whose opacity comes from how dark the photo is at each point, measured against the paper. The subject covers the shadow, so it stays solid.
+The subject comes from your selection or Select Subject, cleaned with Decontaminate Colors. The shadow is a black layer whose opacity comes from how dark the photo is at each point, measured against the paper. If the backdrop isn't plain white, the script first fits a smooth surface to the empty parts and divides the photo by it, which turns the backdrop white and leaves the shadow. The subject covers the shadow, so it stays solid.
 
 ## Limits
 
-- The backdrop needs to be close to white. Grey or uneven backdrops leave a faint tint.
+- The backdrop needs to be plain, with some of it showing around the subject. Texture and patterns of light count as shadow, and a busy background is refused.
+- Strong backdrop colours were tested with colour added by computer, not yet with real photos.
 - Select Subject can miss loose powder or a white plate on white. Strongly coloured parts that were missed set off a warning.
 - Shadows come out black, so coloured light turns grey.
 - Tested on Windows in Photoshop 2026 (27.9) and the 28.2 beta. Not tested on a Mac.

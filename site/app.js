@@ -22,7 +22,7 @@
     ["lily", "White on white", "A white lily on white paper. The petals stay solid, and the faint second flower is its shadow."],
     ["gecko", "On the move", "A gecko mid-step. Without the shadow under its belly, it floats."],
     ["apple", "Hard shadow", "A long, flat shadow from a low light. A Drop Shadow can only repeat the apple's outline."],
-    ["tangerine", "Dappled light", "Shadows from leaves outside the picture. No layer effect can invent these."]
+    ["hand", "Grey wall", "A hand in front of a grey wall. The script evens out the wall and keeps the shadow of every finger."]
   ];
   const root = document.documentElement;
   const shots = [...document.querySelectorAll("img[data-way]")];
