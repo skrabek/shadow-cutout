@@ -84,13 +84,35 @@
     pause.setAttribute("aria-label", on ? "Pause the changing backgrounds" : "Play the changing backgrounds");
   }
 
+  // On phones the table shows two tools side by side: this script, and the one picked here.
+  const table = document.querySelector(".tools");
+  const others = [...table.querySelectorAll("tbody tr:not(.ours)")];
+  const versus = document.createElement("div");
+  versus.className = "versus";
+  versus.setAttribute("role", "group");
+  versus.setAttribute("aria-label", "Compare with");
+  const rivals = ["Remove Background", "Drop Shadow", "Multiply"].map((name, i) => {
+    const b = button("", () => against(i));
+    b.textContent = name;
+    return b;
+  });
+  versus.append(...rivals);
+  table.before(versus);
+  table.classList.add("is-paired");
+  function against(i) {
+    others.forEach((row, k) => row.classList.toggle("is-on", k === i));
+    mark(rivals, i);
+  }
+
   const verdict = document.querySelector(".verdict");
   const picks = PHOTOS.map(([file, name], i) => {
     const b = button("", () => photo(i));
     const img = new Image(64, 48);
     img.src = `img/${file}-photo.webp`;
     img.alt = "";
-    b.append(img, name);
+    const words = document.createElement("span");
+    words.textContent = name;
+    b.append(img, words);
     return b;
   });
   document.querySelector(".picker").append(...picks);
@@ -104,4 +126,5 @@
   scene(0);
   play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
   mark(picks, 0);
+  against(0);
 }
