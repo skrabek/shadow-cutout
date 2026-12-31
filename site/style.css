@@ -125,7 +125,7 @@ footer p { max-width: 95ch; }
 
 @media (max-width: 860px) {
   .hero__in { grid-template-columns: minmax(0, 1fr); padding-bottom: 96px; }
-  .hero__art { margin: 0 -8px 0 -24px; }
+  .hero__art { width: min(100% + 32px, 536px); margin: 0 auto 0 max(-24px, calc((100% - 536px) / 2)); }
   .how .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
