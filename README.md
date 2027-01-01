@@ -1,18 +1,26 @@
+<div align="center">
+
+<img src="site/icon.svg" width="88" height="88" alt="">
+
 # Shadow Cutout
 
 A Photoshop script that lifts your subject off a plain background and keeps its real shadow.
 
 **[See it and download](https://projects.skrabek.com/shadow-cutout/)** · [More projects](https://projects.skrabek.com/) · Made by [Skrabek](https://skrabek.com/)
 
-[![A bearded dragon and its shadow on five different backgrounds, then on none](.github/readme/shadow-backgrounds.gif)](https://projects.skrabek.com/shadow-cutout/)
+<a href="https://projects.skrabek.com/shadow-cutout/"><img src=".github/readme/shadow-layers.gif" alt="A photo of a pomegranate comes apart into a Subject layer and a Subject Shadow layer, then sits on a new colour, followed by a bearded dragon, a gecko and a bunch of lychees"></a>
 
-<details>
-<summary><b>Compare it with Photoshop’s own ways</b></summary>
-<br>
+</div>
 
-<img src=".github/readme/shadow-compare.gif" alt="Five photos, each cut out four ways: Shadow Cutout, Remove Background, Remove Background with a Drop Shadow, and Multiply">
+## The shadow in the photo, not a copy of it
 
-</details>
+| The photo | **Shadow Cutout** | Remove Background | Remove Background + Drop Shadow |
+| :---: | :---: | :---: | :---: |
+| <img src=".github/readme/compare/apple-photo.jpg" alt="An apple with a long, flat shadow: the photo"> | <img src=".github/readme/compare/apple-shadow-cutout.jpg" alt="An apple with a long, flat shadow: Shadow Cutout"> | <img src=".github/readme/compare/apple-remove-background.jpg" alt="An apple with a long, flat shadow: Remove Background"> | <img src=".github/readme/compare/apple-drop-shadow.jpg" alt="An apple with a long, flat shadow: Remove Background and a Drop Shadow"> |
+| <img src=".github/readme/compare/gecko-photo.jpg" alt="A gecko in mid-step: the photo"> | <img src=".github/readme/compare/gecko-shadow-cutout.jpg" alt="A gecko in mid-step: Shadow Cutout"> | <img src=".github/readme/compare/gecko-remove-background.jpg" alt="A gecko in mid-step: Remove Background"> | <img src=".github/readme/compare/gecko-drop-shadow.jpg" alt="A gecko in mid-step: Remove Background and a Drop Shadow"> |
+| <img src=".github/readme/compare/lychee-photo.jpg" alt="A hand holding a bunch of lychees: the photo"> | <img src=".github/readme/compare/lychee-shadow-cutout.jpg" alt="A hand holding a bunch of lychees: Shadow Cutout"> | <img src=".github/readme/compare/lychee-remove-background.jpg" alt="A hand holding a bunch of lychees: Remove Background"> | <img src=".github/readme/compare/lychee-drop-shadow.jpg" alt="A hand holding a bunch of lychees: Remove Background and a Drop Shadow"> |
+
+A Drop Shadow can only repeat the subject’s outline. The real one follows the light.
 
 ## Use it
 
