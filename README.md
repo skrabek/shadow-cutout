@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="site/icon.svg" width="88" height="88" alt="">
+<img src=".github/readme/icon.svg" width="88" height="88" alt="">
 
 # Shadow Cutout
 
@@ -58,8 +58,8 @@ The subject comes from your selection or Select Subject, cleaned with Decontamin
 - Tested on Windows in Photoshop 2026 (27.9) and the 28.2 beta. Not tested on a Mac.
 - Photoshop may use Adobe's cloud for Select Subject, depending on Preferences > Image Processing.
 
-## The page
+## The pictures
 
-`site/` is the page. The projects site copies it, with the script, when it builds. Its photos are from Unsplash, credited on the page. The comparison pictures were made in the Photoshop 28.2 beta with Remove Background, and with Remove Background plus a hand-matched Drop Shadow.
+The photos are from Unsplash, credited on [the script's page](https://projects.skrabek.com/shadow-cutout/). The comparison pictures were made in the Photoshop 28.2 beta with Remove Background, and with Remove Background plus a hand-matched Drop Shadow.
 
 Not made or endorsed by Adobe.
